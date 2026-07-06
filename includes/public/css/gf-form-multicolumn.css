@@ -108,50 +108,48 @@ li[class*="column-count-1"] > div > ul {
 }
 
 /* 2.5 Additional layout options */
-.gfmc-container {
+/* Prefixed with .gform_wrapper to beat GF's theme-reset specificity (1 class via :where()) */
+.gform_wrapper .gfmc-container {
     grid-column: 1/-1;
-}
-
-.gfmc-container,
-.gfmc-field {
     display: flex;
 }
 
-.gfmc-field {
+.gform_wrapper .gfmc-field {
+    display: flex;
     flex-basis: 100%;
     flex-direction: column;
     justify-content: space-around;
 }
 
-.gfmc-field div:not(.gchoice) {
+.gform_wrapper .gfmc-field div:not(.gchoice) {
     padding-bottom: .5em;
 }
 
 @media screen and (min-width: 641px) {
-    .gfmc-container {
+    .gform_wrapper .gfmc-container {
         align-items: flex-start;
         flex-direction: row;
         justify-content: space-between;
         column-gap: .5em;
     }
 
-    .gform_wrapper.gravity-theme legend.gfield_label {
+    .gform_wrapper .gfmc-field legend.gfield_label {
         padding-top: .35em;
     }
 }
 
 @media screen and (max-width: 640px) {
-    .gfmc-container {
+    .gform_wrapper .gfmc-container {
         align-items: stretch;
         flex-direction: column;
         justify-content: space-around;
     }
 
-    .gfield.gfmc-column.gfmc-field:last-child div {
+    .gform_wrapper .gfield.gfmc-column.gfmc-field:last-child div {
         padding-bottom: 0;
     }
 
-    .gfmc-field {
+    .gform_wrapper .gfmc-field {
         max-width: unset !important;
     }
 }
