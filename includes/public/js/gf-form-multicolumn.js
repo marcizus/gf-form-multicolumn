@@ -35,21 +35,24 @@ function gfFormsAddConditionalColumns(version) {
   }
   
   function callback25(mutationList) {
-    console.log ('callback25');
+    console.log('callback25');
     mutationList.forEach(function(mutation) {
-      // Check if the modified element has display set to none
-      // NOTE, this may need to be modified based on the condition that an
-      // element goes from none to another status.  Perhaps it is better to
-      // identify changes in elements underneath the className gfmc-column
-      // and assume that the change is a toggle to display.
       if (mutation.type === 'attributes') {
-        var gfmcParentElement = mutation.target.parentElement;
-        var gfmcColumnWrapper = gfmcParentElement.parentElement;
-        
-        if (gfmcParentElement.className.search(
-            'gfmc-column') !== -1) {
-          CheckParentsChildrenDisplayValueAndHideParentIfNecessary(
-              gfmcColumnWrapper, mutation.target.style.display);
+        var columnEl = mutation.target.parentElement;    // .gfmc-field (the column)
+        var containerEl = columnEl.parentElement;        // .gfmc-container
+
+        if (columnEl.className.search('gfmc-column') !== -1) {
+          // Step 1: hide/show the specific column based on its own children
+          var allFieldsHidden = Array.from(columnEl.children).every(function(child) {
+            return child.style.display === 'none';
+          });
+          allFieldsHidden ? HideParent(columnEl) : ShowParent(columnEl);
+
+          // Step 2: hide/show the container based on all columns
+          var allColumnsHidden = Array.from(containerEl.children).every(function(col) {
+            return col.style.display === 'none';
+          });
+          allColumnsHidden ? HideParent(containerEl) : ShowParent(containerEl);
         }
       }
     });
