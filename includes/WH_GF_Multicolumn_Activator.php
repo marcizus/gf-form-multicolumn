@@ -17,6 +17,9 @@ use GFAPI;
  */
 class WH_GF_Multicolumn_Activator {
 	public function gfmc_activate() {
+		if ( ! class_exists( 'GFAPI' ) ) {
+			return;
+		}
 		$forms = GFAPI::get_forms();
 		foreach ( $forms as $form ) {
 			if ( ! isset ( $form['gfmcEnableCSS'] ) ) {

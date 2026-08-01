@@ -18,6 +18,9 @@ use Exception;
  */
 class WH_GF_Multicolumn_Uninstaller {
 	public function gfmc_uninstall() {
+		if ( ! class_exists( 'GFAPI' ) ) {
+			return;
+		}
 		$forms = \GFAPI::get_forms();
 		foreach ( $forms as $form ) {
 			$form = $this->remove_gfmc_fields( $form );
